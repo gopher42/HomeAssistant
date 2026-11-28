@@ -360,10 +360,13 @@
   mode: single
 - id: '1735103839365'
   alias: Magic Band John
-  description: ''
+  description: Toggle John's lamp when any MagicBand tag is scanned.
   triggers:
   - trigger: state
-    entity_id: binary_sensor.magicband_rc522_rfid_tag
+    entity_id:
+    - binary_sensor.magicband_rc522_rfid_tag
+    - binary_sensor.magicband_second_magicband
+    - binary_sensor.magicband_third_magicband
     to: 'on'
   conditions: []
   actions:
