@@ -12,6 +12,11 @@ esp8266:
 
 # Enable logging
 logger:
+  logs:
+    # Replies from the DFPlayer get garbled while the LED strip updates
+    # (its bit-banged output pauses interrupts). Nothing here uses the
+    # replies, so hide those warnings.
+    dfplayer: ERROR
 
 # Enable Home Assistant API
 api:
@@ -124,30 +129,29 @@ spi:
   mosi_pin: D7
   miso_pin: D6
   
-rc522_spi:
+pn532_spi:
   cs_pin: D2
-  data_rate: 1MHz  # slower than the 4MHz default; more tolerant of long jumper wires
   update_interval: 250ms  # scan 4x a second so brief taps are not missed
   on_tag:
     then:
       - homeassistant.tag_scanned: !lambda 'return x;'
 
 binary_sensor:
-  - platform: rc522
+  - platform: pn532
     uid: B3-7B-B7-03
     name: "RC522 RFID Tag"
     on_press:
       then:
         - script.execute: magic_show
 
-  - platform: rc522
+  - platform: pn532
     uid: 04-5B-0F-3A-DE-1C-90
     name: "Second MagicBand"
     on_press:
       then:
         - script.execute: magic_show
 
-  - platform: rc522
+  - platform: pn532
     uid: 04-A4-31-32-22-1D-90
     name: "Third MagicBand"
     on_press:
