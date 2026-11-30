@@ -323,6 +323,9 @@
     device_id: 805f582bc0f77b71289c9a61b0820bb7
     entity_id: d375ff4fe54961c454065a06c4581c66
     domain: switch
+  - action: switch.turn_off
+    target:
+      entity_id: switch.kitchen_kitchen_disney_tree
   - action: light.turn_on
     target:
       entity_id: light.exterior_recessed
@@ -615,7 +618,9 @@
         then:
         - action: switch.turn_on
           target:
-            entity_id: switch.living_room_christmas_tree
+            entity_id:
+            - switch.living_room_christmas_tree
+            - switch.kitchen_kitchen_disney_tree
     - conditions:
       - condition: trigger
         id: 'off'
@@ -634,7 +639,9 @@
           - light.pantry_toe_kick
       - action: switch.turn_off
         target:
-          entity_id: switch.living_room_christmas_tree
+          entity_id:
+          - switch.living_room_christmas_tree
+          - switch.kitchen_kitchen_disney_tree
   mode: queued
 - id: vacation_mode_alerts
   alias: Vacation Mode Alerts
@@ -800,6 +807,7 @@
   - trigger: state
     entity_id:
     - switch.living_room_christmas_tree
+    - switch.kitchen_kitchen_disney_tree
     - switch.sonoff_1001801437_1
     - switch.sonoff_1001801ad9_1
     - switch.sonoff_1001803a7b_1
@@ -847,6 +855,7 @@
   variables:
     xmas:
     - switch.living_room_christmas_tree
+    - switch.kitchen_kitchen_disney_tree
     - switch.sonoff_1001801437_1
     - switch.sonoff_1001801ad9_1
     - switch.sonoff_1001803a7b_1
