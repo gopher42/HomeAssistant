@@ -770,7 +770,8 @@
   mode: queued
 - id: christmas_off_on_night_motion
   alias: Christmas Off On Night Motion
-  description: Between 22:00 and 06:00, any motion turns off all Christmas lights and trees.
+  description: 'Between 22:00 and 06:00: on any motion, any Christmas device turning on, or every 15 minutes, turn off every
+    Christmas device that is on, re-check after 10 s (up to 3 tries), and notify if anything is still on.'
   triggers:
   - trigger: state
     entity_id:
@@ -795,27 +796,68 @@
     - binary_sensor.schwartz_house_front_door_motion
     - binary_sensor.schwartz_house_main_motion
     to: 'on'
+    id: motion
+  - trigger: state
+    entity_id:
+    - switch.living_room_christmas_tree
+    - switch.sonoff_1001801437_1
+    - switch.sonoff_1001801ad9_1
+    - switch.sonoff_1001803a7b_1
+    - switch.johnslamp
+    - switch.basement_basement_tree
+    - switch.basement_sams_desk_christmas
+    - switch.wreath
+    - switch.sonoff_100180249b_1
+    - switch.smart_switch_1908138449755639088548e1e950f20f_outlet
+    - switch.smart_switch_1908138449755639088548e1e950f20f_outlet_2
+    - switch.smart_switch_1908138449755639088548e1e950f20f_outlet_3
+    - light.wled_digquad
+    to: 'on'
+    id: device_on
+  - trigger: time_pattern
+    minutes: /15
+    id: sweep
   conditions:
   - condition: time
     after: '22:00:00'
     before: 06:00:00
+  - condition: template
+    value_template: '{{ xmas | select(''is_state'',''on'') | list | count > 0 }}'
   actions:
-  - action: switch.turn_off
-    target:
-      entity_id:
-      - switch.living_room_christmas_tree
-      - switch.sonoff_1001801437_1
-      - switch.sonoff_1001801ad9_1
-      - switch.sonoff_1001803a7b_1
-      - switch.johnslamp
-      - switch.basement_basement_tree
-      - switch.basement_sams_desk_christmas
-      - switch.wreath
-      - switch.sonoff_100180249b_1
-      - switch.smart_switch_1908138449755639088548e1e950f20f_outlet
-      - switch.smart_switch_1908138449755639088548e1e950f20f_outlet_2
-      - switch.smart_switch_1908138449755639088548e1e950f20f_outlet_3
-  - action: light.turn_off
-    target:
-      entity_id: light.wled_digquad
+  - repeat:
+      sequence:
+      - action: homeassistant.turn_off
+        continue_on_error: true
+        target:
+          entity_id: '{{ xmas | select(''is_state'',''on'') | list }}'
+      - delay:
+          seconds: 10
+      until:
+      - condition: template
+        value_template: '{{ xmas | select(''is_state'',''on'') | list | count == 0 or repeat.index >= 3 }}'
+  - if:
+    - condition: template
+      value_template: '{{ xmas | select(''is_state'',''on'') | list | count > 0 }}'
+    then:
+    - action: notify.mobile_app_sams_iphone
+      data:
+        title: Christmas lights still on
+        message: 'Could not turn off after 3 tries: {{ xmas | select(''is_state'',''on'') | map(''state_attr'',''friendly_name'')
+          | join('', '') }}'
+  variables:
+    xmas:
+    - switch.living_room_christmas_tree
+    - switch.sonoff_1001801437_1
+    - switch.sonoff_1001801ad9_1
+    - switch.sonoff_1001803a7b_1
+    - switch.johnslamp
+    - switch.basement_basement_tree
+    - switch.basement_sams_desk_christmas
+    - switch.wreath
+    - switch.sonoff_100180249b_1
+    - switch.smart_switch_1908138449755639088548e1e950f20f_outlet
+    - switch.smart_switch_1908138449755639088548e1e950f20f_outlet_2
+    - switch.smart_switch_1908138449755639088548e1e950f20f_outlet_3
+    - light.wled_digquad
   mode: single
+  max_exceeded: silent
