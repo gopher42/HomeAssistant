@@ -723,3 +723,25 @@
       title: Device offline
       message: '{{ trigger.to_state.name }} has been unavailable for 30 minutes.'
   mode: queued
+- id: desk_christmas_lights
+  alias: Desk Christmas Lights
+  description: Sam's desk Christmas lights and the basement tree follow desk presence (off after 10 minutes clear).
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.desk_motion_presence
+    to: 'on'
+    id: 'on'
+  - trigger: state
+    entity_id: binary_sensor.desk_motion_presence
+    to: 'off'
+    for:
+      minutes: 10
+    id: 'off'
+  conditions: []
+  actions:
+  - action: switch.turn_{{ trigger.id }}
+    target:
+      entity_id:
+      - switch.basement_sams_desk_christmas
+      - switch.basement_basement_tree
+  mode: queued
