@@ -1,16 +1,45 @@
 - id: '1545193663546'
-  alias: Turn Off Outside Lights At Sunset
-  description: At sunset (when the Christmas lights come on) turn off the exterior recessed and driveway lights.
+  alias: Outside Lights At Sunset
+  description: 'Christmas season (binary_sensor.christmas_season, Nov 20 - Jan 6): turn the exterior recessed and driveway
+    lights off at sunset. Rest of the year: turn them on 5 minutes before sunset (recessed at 30%).'
   triggers:
   - trigger: sun
     event: sunset
+    offset: -00:05:00
+    id: before_sunset
+  - trigger: sun
+    event: sunset
+    id: sunset
   conditions: []
   actions:
-  - action: light.turn_off
-    target:
-      entity_id:
-      - light.exterior_recessed
-      - light.exterior_driveway_light
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: sunset
+      - condition: state
+        entity_id: binary_sensor.christmas_season
+        state: 'on'
+      sequence:
+      - action: light.turn_off
+        target:
+          entity_id:
+          - light.exterior_recessed
+          - light.exterior_driveway_light
+    - conditions:
+      - condition: trigger
+        id: before_sunset
+      - condition: state
+        entity_id: binary_sensor.christmas_season
+        state: 'off'
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.exterior_recessed
+        data:
+          brightness: 30
+      - action: light.turn_on
+        target:
+          entity_id: light.exterior_driveway_light
   mode: single
 - id: '1551412805055'
   alias: Garage Door Action
