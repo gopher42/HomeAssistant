@@ -1,22 +1,16 @@
 - id: '1545193663546'
-  alias: Turn On Outside Lights 5 Minutes Before Sunset
-  description: ''
+  alias: Turn Off Outside Lights At Sunset
+  description: At sunset (when the Christmas lights come on) turn off the exterior recessed and driveway lights.
   triggers:
-  - event: sunset
-    offset: -00:05:00
-    trigger: sun
+  - trigger: sun
+    event: sunset
   conditions: []
   actions:
-  - data:
-      brightness: 30
+  - action: light.turn_off
     target:
-      entity_id: light.exterior_recessed
-    enabled: true
-    action: light.turn_on
-  - data: {}
-    target:
-      entity_id: light.exterior_driveway_light
-    action: light.turn_on
+      entity_id:
+      - light.exterior_recessed
+      - light.exterior_driveway_light
   mode: single
 - id: '1551412805055'
   alias: Garage Door Action
@@ -305,7 +299,7 @@
   mode: single
 - id: '1700868756973'
   alias: Christmas Turn Off
-  description: ''
+  description: '22:00: turn off the Christmas lights and trees, then set the exterior recessed lights to 10%.'
   triggers:
   - trigger: time
     at: '22:00:00'
@@ -326,14 +320,14 @@
   - action: switch.turn_off
     target:
       entity_id: switch.kitchen_kitchen_disney_tree
+  - action: light.turn_off
+    target:
+      entity_id: light.wled_digquad_main
   - action: light.turn_on
     target:
       entity_id: light.exterior_recessed
     data:
-      brightness_pct: 15
-  - action: light.turn_off
-    target:
-      entity_id: light.wled_digquad_main
+      brightness_pct: 10
   mode: single
 - id: '1725287204135'
   alias: Johns lights turn off
