@@ -895,8 +895,9 @@
   max_exceeded: silent
 - id: exterior_lights_on_camera_detection
   alias: Exterior Lights On Camera Detection
-  description: After dark, a person or vehicle on the FYS or front door camera turns the exterior recessed and driveway lights
-    on full. They stay on until nothing is detected for 5 minutes, then return to their previous state.
+  description: After dark, a person or vehicle on the FYS camera, or a person, vehicle or motion on the front doorbell, turns
+    the exterior recessed and driveway lights on full. They stay on until nothing is detected for 5 minutes, then return to
+    their previous state.
   triggers:
   - trigger: state
     entity_id:
@@ -904,6 +905,7 @@
     - binary_sensor.fys_vehicle
     - binary_sensor.front_door_person
     - binary_sensor.front_door_vehicle
+    - binary_sensor.front_door_motion
     to: 'on'
   conditions:
   - condition: state
@@ -925,12 +927,12 @@
       brightness_pct: 100
   - repeat:
       sequence:
-      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle"]
-          | select(''is_state'',''on'') | list | count == 0 }}'
+      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle",
+          "binary_sensor.front_door_motion"] | select(''is_state'',''on'') | list | count == 0 }}'
         timeout: 01:00:00
         continue_on_timeout: true
-      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle"]
-          | select(''is_state'',''on'') | list | count > 0 }}'
+      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle",
+          "binary_sensor.front_door_motion"] | select(''is_state'',''on'') | list | count > 0 }}'
         timeout: 00:05:00
         continue_on_timeout: true
       until:
