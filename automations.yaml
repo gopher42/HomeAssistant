@@ -896,7 +896,7 @@
 - id: exterior_lights_on_camera_detection
   alias: Exterior Lights On Camera Detection
   description: After dark, a person or vehicle on the FYS camera, or a person, vehicle or motion on the front doorbell, turns
-    the exterior recessed and driveway lights on full. They stay on until nothing is detected for 5 minutes, then return to
+    the exterior recessed and driveway lights on full. They stay on until nothing is detected for 2 minutes, then return to
     their previous state.
   triggers:
   - trigger: state
@@ -933,11 +933,11 @@
         continue_on_timeout: true
       - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle",
           "binary_sensor.front_door_motion"] | select(''is_state'',''on'') | list | count > 0 }}'
-        timeout: 00:05:00
+        timeout: 00:02:00
         continue_on_timeout: true
       until:
       - condition: template
-        value_template: '{{ not wait.completed or repeat.index >= 12 }}'
+        value_template: '{{ not wait.completed or repeat.index >= 30 }}'
   - action: scene.turn_on
     target:
       entity_id: scene.exterior_before_camera
