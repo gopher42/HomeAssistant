@@ -893,3 +893,51 @@
     - light.wled_digquad
   mode: single
   max_exceeded: silent
+- id: exterior_lights_on_camera_detection
+  alias: Exterior Lights On Camera Detection
+  description: After dark, a person or vehicle on the FYS or front door camera turns the exterior recessed and driveway lights
+    on full. They stay on until nothing is detected for 5 minutes, then return to their previous state.
+  triggers:
+  - trigger: state
+    entity_id:
+    - binary_sensor.fys_person
+    - binary_sensor.fys_vehicle
+    - binary_sensor.front_door_person
+    - binary_sensor.front_door_vehicle
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  actions:
+  - action: scene.create
+    data:
+      scene_id: exterior_before_camera
+      snapshot_entities:
+      - light.exterior_recessed
+      - light.exterior_driveway_light
+  - action: light.turn_on
+    target:
+      entity_id:
+      - light.exterior_recessed
+      - light.exterior_driveway_light
+    data:
+      brightness_pct: 100
+  - repeat:
+      sequence:
+      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle"]
+          | select(''is_state'',''on'') | list | count == 0 }}'
+        timeout: 01:00:00
+        continue_on_timeout: true
+      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle"]
+          | select(''is_state'',''on'') | list | count > 0 }}'
+        timeout: 00:05:00
+        continue_on_timeout: true
+      until:
+      - condition: template
+        value_template: '{{ not wait.completed or repeat.index >= 12 }}'
+  - action: scene.turn_on
+    target:
+      entity_id: scene.exterior_before_camera
+  mode: single
+  max_exceeded: silent
