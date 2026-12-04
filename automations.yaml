@@ -261,7 +261,7 @@
   mode: single
 - id: '1681866006754'
   alias: Johns Room 7:00 PM
-  description: ''
+  description: '19:00: kids'' and master lamps on; John''s and Anika''s Christmas trees on during Christmas season.'
   triggers:
   - at: '19:00:00'
     trigger: time
@@ -274,6 +274,19 @@
       - light.anikas_lamp
       - light.johns_lamp
     data: {}
+    continue_on_error: true
+  - if:
+    - condition: state
+      entity_id: binary_sensor.christmas_season
+      state: 'on'
+    then:
+    - action: switch.turn_on
+      target:
+        entity_id:
+        - switch.sonoff_1001803a7b_1
+        - switch.johnslamp
+      continue_on_error: true
+    continue_on_error: true
   mode: single
 - id: '1682988396775'
   alias: Exterior Turn off at 11 PM
@@ -360,7 +373,8 @@
   mode: single
 - id: '1725287204135'
   alias: Johns lights turn off
-  description: ''
+  description: '07:30: pause the master bedroom speaker and turn off the kids'' and master lamps and John''s and Anika''s
+    Christmas trees.'
   triggers:
   - at: 07:30:00
     trigger: time
@@ -371,11 +385,14 @@
       entity_id:
       - media_player.master_bedroom
     data: {}
+    continue_on_error: true
   - action: switch.turn_off
     target:
       entity_id:
       - switch.johnslamp
+      - switch.sonoff_1001803a7b_1
     data: {}
+    continue_on_error: true
   - action: light.turn_off
     target:
       entity_id:
@@ -383,10 +400,12 @@
       - light.anikas_lamp
       - light.johns_lamp
     data: {}
+    continue_on_error: true
   mode: single
 - id: '1735103839365'
   alias: Magic Band John
-  description: Toggle John's lamp when any MagicBand tag is scanned.
+  description: 'Any MagicBand tag toggles John''s lamp and John''s Christmas tree together: if either is on, both go off;
+    otherwise both go on (tree only in Christmas season).'
   triggers:
   - trigger: state
     entity_id:
@@ -398,9 +417,32 @@
   actions:
   - delay:
       seconds: 3
-  - action: light.toggle
-    target:
-      entity_id: light.johns_lamp
+  - if:
+    - condition: template
+      value_template: '{{ is_state(''light.johns_lamp'',''on'') or is_state(''switch.sonoff_1001803a7b_1'',''on'') }}'
+    then:
+    - action: light.turn_off
+      target:
+        entity_id: light.johns_lamp
+      continue_on_error: true
+    - action: switch.turn_off
+      target:
+        entity_id: switch.sonoff_1001803a7b_1
+      continue_on_error: true
+    else:
+    - action: light.turn_on
+      target:
+        entity_id: light.johns_lamp
+      continue_on_error: true
+    - if:
+      - condition: state
+        entity_id: binary_sensor.christmas_season
+        state: 'on'
+      then:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.sonoff_1001803a7b_1
+        continue_on_error: true
   mode: single
 - id: garage_door_left_open
   alias: Garage Door Left Open
@@ -801,7 +843,8 @@
 - id: christmas_off_on_night_motion
   alias: Christmas Off On Night Motion
   description: 'Between 22:00 and 06:00: on any motion, any Christmas device turning on, or every 15 minutes, turn off every
-    Christmas device that is on, re-check after 10 s (up to 3 tries), and notify if anything is still on.'
+    Christmas device that is on, re-check after 10 s (up to 3 tries), and notify if anything is still on. John''s and Anika''s
+    trees are excluded (they stay on overnight with the kids'' lamps).'
   triggers:
   - trigger: state
     entity_id:
@@ -833,8 +876,6 @@
     - switch.kitchen_kitchen_disney_tree
     - switch.sonoff_1001801437_1
     - switch.sonoff_1001801ad9_1
-    - switch.sonoff_1001803a7b_1
-    - switch.johnslamp
     - switch.basement_basement_tree
     - switch.basement_sams_desk_christmas
     - switch.wreath
@@ -881,8 +922,6 @@
     - switch.kitchen_kitchen_disney_tree
     - switch.sonoff_1001801437_1
     - switch.sonoff_1001801ad9_1
-    - switch.sonoff_1001803a7b_1
-    - switch.johnslamp
     - switch.basement_basement_tree
     - switch.basement_sams_desk_christmas
     - switch.wreath
