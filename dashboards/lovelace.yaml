@@ -262,6 +262,24 @@ views:
       features_position: bottom
     - type: tile
       entity: switch.living_room_christmas_tree
+    - type: tile
+      entity: switch.kitchen_kitchen_disney_tree
+      icon: mdi:pine-tree
+      vertical: false
+      features_position: bottom
+    - type: tile
+      entity: switch.basement_basement_tree
+      icon: mdi:pine-tree
+      vertical: false
+      features_position: bottom
+    - type: tile
+      entity: switch.basement_sams_desk_christmas
+    - type: tile
+      entity: switch.sonoff_1001801437_1
+    - type: tile
+      entity: switch.johnslamp
+    - type: tile
+      entity: switch.sonoff_1001803a7b_1
   cards:
   - type: entities
     entities:

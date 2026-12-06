@@ -1,7 +1,8 @@
 - id: '1545193663546'
   alias: Outside Lights At Sunset
-  description: 'Christmas season (binary_sensor.christmas_season, Nov 20 - Jan 6): turn the exterior recessed and driveway
-    lights off at sunset. Rest of the year: turn them on 5 minutes before sunset (recessed at 30%).'
+  description: 'Christmas season (binary_sensor.christmas_season, Nov 20 - Jan 6):
+    turn the exterior recessed and driveway lights off at sunset. Rest of the year:
+    turn them on 5 minutes before sunset (recessed at 30%).'
   triggers:
   - trigger: sun
     event: sunset
@@ -58,7 +59,8 @@
   initial_state: true
 - id: '1565684208376'
   alias: Vacation Mode Family Room Light
-  description: Turns on a family room light at a random time after sunrise while on vacation.
+  description: Turns on a family room light at a random time after sunrise while on
+    vacation.
   triggers:
   - trigger: sun
     event: sunrise
@@ -228,7 +230,8 @@
   mode: single
 - id: '1680921871271'
   alias: Johns Lamp Toggle
-  description: Aqara button "Johns Lamp Switch" toggles John's lamp (Zigbee2MQTT 2.x action via MQTT).
+  description: Aqara button "Johns Lamp Switch" toggles John's lamp (Zigbee2MQTT 2.x
+    action via MQTT).
   triggers:
   - trigger: mqtt
     topic: zigbee2mqtt/Johns Lamp Switch
@@ -261,7 +264,8 @@
   mode: single
 - id: '1681866006754'
   alias: Johns Room 7:00 PM
-  description: '19:00: kids'' and master lamps on; John''s and Anika''s Christmas trees on during Christmas season.'
+  description: '19:00: kids'' and master lamps on; John''s and Anika''s Christmas
+    trees on during Christmas season.'
   triggers:
   - at: '19:00:00'
     trigger: time
@@ -308,7 +312,8 @@
   mode: single
 - id: '1690930372304'
   alias: Attic fans
-  description: Run both attic fans for 15 minutes at 14:00, 15:00 and 18:00, June 1 - September 15 only.
+  description: Run both attic fans for 15 minutes at 14:00, 15:00 and 18:00, June
+    1 - September 15 only.
   triggers:
   - at: '14:00:00'
     trigger: time
@@ -319,7 +324,8 @@
   conditions:
   - condition: template
     alias: 'Summer: June 1 - September 15'
-    value_template: '{% set md = (now().month, now().day) %}{{ (6, 1) <= md <= (9, 15) }}'
+    value_template: '{% set md = (now().month, now().day) %}{{ (6, 1) <= md <= (9,
+      15) }}'
   actions:
   - data: {}
     target:
@@ -341,7 +347,8 @@
   mode: single
 - id: '1700868756973'
   alias: Christmas Turn Off
-  description: '22:00: turn off the Christmas lights and trees, then set the exterior recessed lights to 10%.'
+  description: '22:00: turn off the Christmas lights and trees, then set the exterior
+    recessed lights to 10%.'
   triggers:
   - trigger: time
     at: '22:00:00'
@@ -373,8 +380,8 @@
   mode: single
 - id: '1725287204135'
   alias: Johns lights turn off
-  description: '07:30: pause the master bedroom speaker and turn off the kids'' and master lamps and John''s and Anika''s
-    Christmas trees.'
+  description: '07:30: pause the master bedroom speaker and turn off the kids'' and
+    master lamps and John''s and Anika''s Christmas trees.'
   triggers:
   - at: 07:30:00
     trigger: time
@@ -404,8 +411,9 @@
   mode: single
 - id: '1735103839365'
   alias: Magic Band John
-  description: 'Any MagicBand tag toggles John''s lamp and John''s Christmas tree together: if either is on, both go off;
-    otherwise both go on (tree only in Christmas season).'
+  description: 'Any MagicBand tag toggles John''s lamp and John''s Christmas tree
+    together: if either is on, both go off; otherwise both go on (tree only in Christmas
+    season).'
   triggers:
   - trigger: state
     entity_id:
@@ -419,7 +427,8 @@
       seconds: 3
   - if:
     - condition: template
-      value_template: '{{ is_state(''light.johns_lamp'',''on'') or is_state(''switch.sonoff_1001803a7b_1'',''on'') }}'
+      value_template: '{{ is_state(''light.johns_lamp'',''on'') or is_state(''switch.sonoff_1001803a7b_1'',''on'')
+        }}'
     then:
     - action: light.turn_off
       target:
@@ -475,7 +484,8 @@
   mode: queued
 - id: living_room_lamp_random
   alias: Living Room Lamp Random
-  description: Turn the living room lamp on before sunset and off after 23:00, each at a random delay.
+  description: Turn the living room lamp on before sunset and off after 23:00, each
+    at a random delay.
   triggers:
   - trigger: sun
     event: sunset
@@ -514,7 +524,8 @@
   mode: queued
 - id: master_bathroom_lighting
   alias: Master Bathroom Lighting
-  description: Occupancy-controlled master bathroom light with fades (off after 2 minutes clear).
+  description: Occupancy-controlled master bathroom light with fades (off after 2
+    minutes clear).
   triggers:
   - trigger: state
     entity_id: binary_sensor.master_bathroom_occupancy
@@ -572,7 +583,8 @@
   mode: queued
 - id: family_room_christmas_tree
   alias: Family Room Christmas Tree
-  description: Tree on with family room presence, off after 2 hours empty. Not turned on between 22:00 and 06:00.
+  description: Tree on with family room presence, off after 2 hours empty. Not turned
+    on between 22:00 and 06:00.
   triggers:
   - trigger: state
     entity_id: binary_sensor.family_room_motion_presence
@@ -599,7 +611,8 @@
   mode: queued
 - id: master_bedroom_remote
   alias: Master Bedroom Remote
-  description: Hue dimmer "Master Remote" - On toggles the master lamps, Off turns them off (Zigbee2MQTT 2.x action via MQTT).
+  description: Hue dimmer "Master Remote" - On toggles the master lamps, Off turns
+    them off (Zigbee2MQTT 2.x action via MQTT).
   triggers:
   - trigger: mqtt
     topic: zigbee2mqtt/Master Remote
@@ -631,8 +644,9 @@
   mode: queued
 - id: kitchen_main_lighting
   alias: Kitchen Main Lighting
-  description: Kitchen lights follow occupancy - night mode (21:00-05:00) uses accent lights only; all off after 2 minutes
-    clear. The Christmas tree is not turned on between 22:00 and 06:00.
+  description: Kitchen lights follow occupancy - night mode (21:00-05:00) uses accent
+    lights only; all off after 2 minutes clear. The Christmas tree is not turned on
+    between 22:00 and 06:00.
   triggers:
   - trigger: state
     entity_id: binary_sensor.kitchen_motion_occupancy
@@ -710,7 +724,8 @@
   mode: queued
 - id: vacation_mode_alerts
   alias: Vacation Mode Alerts
-  description: While vacation mode is on, notify Sam's iPhone about doors opening and motion inside.
+  description: While vacation mode is on, notify Sam's iPhone about doors opening
+    and motion inside.
   triggers:
   - trigger: state
     entity_id: binary_sensor.front_door_contact
@@ -766,7 +781,8 @@
   mode: queued
 - id: low_battery_alert
   alias: Low Battery Alert
-  description: Saturday 10:00 - list every battery sensor below 20% (phones and tablets excluded).
+  description: Saturday 10:00 - list every battery sensor below 20% (phones and tablets
+    excluded).
   triggers:
   - trigger: time
     at: '10:00:00'
@@ -781,14 +797,16 @@
       title: Batteries to replace
       message: '{{ low | join(", ") }}'
   variables:
-    low: "{% set ns = namespace(l=[]) %} {% for s in states.sensor | selectattr('attributes.device_class', 'defined')\n  \
-      \   | selectattr('attributes.device_class', 'eq', 'battery') %}\n  {% if s.state | is_number and s.state | float < 20\n\
-      \        and not s.entity_id is search('iphone|ipad|phone|watch') %}\n    {% set ns.l = ns.l + [s.name ~ ' (' ~ s.state\
-      \ | int ~ '%)'] %}\n  {% endif %}\n{% endfor %} {{ ns.l }}"
+    low: "{% set ns = namespace(l=[]) %} {% for s in states.sensor | selectattr('attributes.device_class',
+      'defined')\n     | selectattr('attributes.device_class', 'eq', 'battery') %}\n
+      \ {% if s.state | is_number and s.state | float < 20\n        and not s.entity_id
+      is search('iphone|ipad|phone|watch') %}\n    {% set ns.l = ns.l + [s.name ~
+      ' (' ~ s.state | int ~ '%)'] %}\n  {% endif %}\n{% endfor %} {{ ns.l }}"
   mode: single
 - id: critical_device_offline_alert
   alias: Critical Device Offline Alert
-  description: Notify when a security or safety device has been unavailable for 30 minutes.
+  description: Notify when a security or safety device has been unavailable for 30
+    minutes.
   triggers:
   - trigger: state
     entity_id:
@@ -812,8 +830,8 @@
   mode: queued
 - id: desk_christmas_lights
   alias: Desk Christmas Lights
-  description: Sam's desk Christmas lights and the basement tree follow desk presence (off after 10 minutes clear). Not turned
-    on between 22:00 and 06:00.
+  description: Sam's desk Christmas lights and the basement tree follow desk presence
+    (off after 10 minutes clear). Not turned on between 22:00 and 06:00.
   triggers:
   - trigger: state
     entity_id: binary_sensor.desk_motion_presence
@@ -842,8 +860,9 @@
   mode: queued
 - id: christmas_off_on_night_motion
   alias: Christmas Off On Night Motion
-  description: 'Between 22:00 and 06:00: on any motion, any Christmas device turning on, or every 15 minutes, turn off every
-    Christmas device that is on, re-check after 10 s (up to 3 tries), and notify if anything is still on. John''s and Anika''s
+  description: 'Between 22:00 and 06:00: on any motion, any Christmas device turning
+    on, or every 15 minutes, turn off every Christmas device that is on, re-check
+    after 10 s (up to 3 tries), and notify if anything is still on. John''s and Anika''s
     trees are excluded (they stay on overnight with the kids'' lamps).'
   triggers:
   - trigger: state
@@ -906,7 +925,8 @@
           seconds: 10
       until:
       - condition: template
-        value_template: '{{ xmas | select(''is_state'',''on'') | list | count == 0 or repeat.index >= 3 }}'
+        value_template: '{{ xmas | select(''is_state'',''on'') | list | count == 0
+          or repeat.index >= 3 }}'
   - if:
     - condition: template
       value_template: '{{ xmas | select(''is_state'',''on'') | list | count > 0 }}'
@@ -914,8 +934,8 @@
     - action: notify.mobile_app_sams_iphone
       data:
         title: Christmas lights still on
-        message: 'Could not turn off after 3 tries: {{ xmas | select(''is_state'',''on'') | map(''state_attr'',''friendly_name'')
-          | join('', '') }}'
+        message: 'Could not turn off after 3 tries: {{ xmas | select(''is_state'',''on'')
+          | map(''state_attr'',''friendly_name'') | join('', '') }}'
   variables:
     xmas:
     - switch.living_room_christmas_tree
@@ -934,8 +954,9 @@
   max_exceeded: silent
 - id: exterior_lights_on_camera_detection
   alias: Exterior Lights On Camera Detection
-  description: After dark, a person or vehicle on the FYS camera, or a person, vehicle or motion on the front doorbell, turns
-    the exterior recessed and driveway lights on full. They stay on until nothing is detected for 2 minutes, then return to
+  description: After dark, a person or vehicle on the FYS camera, or a person, vehicle
+    or motion on the front doorbell, turns the exterior recessed and driveway lights
+    on full. They stay on until nothing is detected for 2 minutes, then return to
     their previous state.
   triggers:
   - trigger: state
@@ -966,12 +987,14 @@
       brightness_pct: 100
   - repeat:
       sequence:
-      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle",
-          "binary_sensor.front_door_motion"] | select(''is_state'',''on'') | list | count == 0 }}'
+      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle",
+          "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle", "binary_sensor.front_door_motion"]
+          | select(''is_state'',''on'') | list | count == 0 }}'
         timeout: 01:00:00
         continue_on_timeout: true
-      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle", "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle",
-          "binary_sensor.front_door_motion"] | select(''is_state'',''on'') | list | count > 0 }}'
+      - wait_template: '{{ ["binary_sensor.fys_person", "binary_sensor.fys_vehicle",
+          "binary_sensor.front_door_person", "binary_sensor.front_door_vehicle", "binary_sensor.front_door_motion"]
+          | select(''is_state'',''on'') | list | count > 0 }}'
         timeout: 00:02:00
         continue_on_timeout: true
       until:
