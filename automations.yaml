@@ -1078,3 +1078,48 @@
       continue_on_error: true
   mode: single
   max_exceeded: silent
+- id: lamp_color_temp_follows_sun
+  alias: Lamp Color Temperature Follows Sun
+  description: 'Master (L/R), Living Room and Family Room lamps: cool 5000K when the sun is high (15°+),
+    fading to warm 2700K by civil dusk (sun 6° below the horizon), and warm overnight. Applied when a
+    lamp turns on and every 5 minutes to lamps that are on.'
+  triggers:
+  - trigger: state
+    entity_id:
+    - light.linkind_smart_light_bulb_3
+    - light.linkind_smart_light_bulb_4
+    - light.linkind_smart_light_bulb_2
+    - light.linkind_smart_light_bulb
+    from: 'off'
+    to: 'on'
+    id: turned_on
+  - trigger: time_pattern
+    minutes: /5
+    id: tick
+  conditions: []
+  actions:
+  - variables:
+      lamps:
+      - light.linkind_smart_light_bulb_3
+      - light.linkind_smart_light_bulb_4
+      - light.linkind_smart_light_bulb_2
+      - light.linkind_smart_light_bulb
+      kelvin: '{% set e = state_attr(''sun.sun'',''elevation'') | float(0) %}{% set f = ((e + 6) / 21)
+        | float %}{% set f = [0, [f, 1] | min] | max %}{{ (2702 + f * (5000 - 2702)) | round(0) | int
+        }}'
+  - variables:
+      targets: '{% if trigger.id == ''turned_on'' %}{{ [trigger.entity_id] }}{% else %}{% set ns = namespace(t=[])
+        %}{% for l in lamps if is_state(l,''on'') %}{% if ((state_attr(l,''color_temp_kelvin'') | int(0))
+        - (kelvin | int)) | abs > 50 %}{% set ns.t = ns.t + [l] %}{% endif %}{% endfor %}{{ ns.t }}{%
+        endif %}'
+  - condition: template
+    value_template: '{{ targets | count > 0 }}'
+  - action: light.turn_on
+    target:
+      entity_id: '{{ targets }}'
+    data:
+      color_temp_kelvin: '{{ kelvin }}'
+      transition: '{{ 1 if trigger.id == ''turned_on'' else 60 }}'
+    continue_on_error: true
+  mode: queued
+  max: 10
